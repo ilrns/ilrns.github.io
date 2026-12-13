@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ye ilrns</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255, 182, 193, 0.45), transparent 25%),
+      radial-gradient(circle at 80% 10%, rgba(255, 105, 180, 0.35), transparent 28%),
+      radial-gradient(circle at 50% 80%, rgba(255, 20, 147, 0.35), transparent 30%),
+      linear-gradient(135deg, #121212 0%, #1a0011 40%, #2d001f 100%);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* 动态粒子背景 */
+  #particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* 霓虹文字 */
+  .neon-title {
+    background: linear-gradient(90deg, #ff9ec7, #ff2d95, #ff7ac6, #ff9ec7);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 6s linear infinite;
+    text-shadow: 0 0 30px rgba(255, 45, 149, 0.35);
+  }
+
+  @keyframes shine {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  /* 玻璃卡片 */
+  .glass {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 192, 220, 0.05));
+    border: 1px solid rgba(255, 105, 180, 0.25);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+      0 8px 32px rgba(255, 20, 147, 0.18),
+      0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  }
+
+  /* 霓虹按钮 */
+  .neon-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    background: linear-gradient(135deg, #ff4fa3, #ff1493);
+    box-shadow:
+      0 0 18px rgba(255, 20, 147, 0.55),
+      0 0 40px rgba(255, 105, 180, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    overflow: hidden;
+  }
+
+  .neon-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #ff7ac6, #ff4fa3, #ff1493);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .neon-btn > * { position: relative; z-index: 1; }
+
+  .neon-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow:
+      0 0 28px rgba(255, 105, 180, 0.85),
+      0 0 60px rgba(255, 20, 147, 0.55);
+  }
+
+  .neon-btn:hover::before { opacity: 1; }
+
+  /* 头像发光 */
+  .avatar-ring {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(from 0deg, #ff2d95, #ff9ec7, #ff1493, #ff2d95);
+    animation: spin 6s linear infinite;
+    box-shadow: 0 0 35px rgba(255, 45, 149, 0.55);
+  }
+
+  .avatar-ring::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    background: #1a0011;
+  }
+
+  .avatar-ring img {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 182, 193, 0.45);
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* 标签 */
+  .tag {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    background: rgba(255, 105, 180, 0.12);
+    border: 1px solid rgba(255, 105, 180, 0.35);
+    color: #ffc1df;
+  }
+
+  /* 进度条 */
+  .skill-bar {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff4fa3, #ff9ec7);
+    border-radius: 999px;
+    box-shadow: 0 0 12px rgba(255, 105, 180, 0.55);
+    animation: fillBar 1.6s ease both;
+  }
+
+  @keyframes fillBar {
+    from { width: 0; }
+  }
+
+  /* 图标卡片悬停 */
+  .social-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .social-card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 12px 30px rgba(255, 20, 147, 0.35),
+      0 0 0 1px rgba(255, 182, 193, 0.45);
+  }
+
+  /* 滚动淡入 */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeInUp 1s ease forwards;
+  }
+
+  .fade-in:nth-child(2) { animation-delay: 0.15s; }
+  .fade-in:nth-child(3) { animation-delay: 0.3s; }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="relative z-10 max-w-5xl mx-auto px-6 py-16">
+
+  <!-- 头部 -->
+  <header class="flex flex-col items-center text-center fade-in">
+    <!-- <div class="avatar-ring mb-6">
+      <img src="https://picsum.photos/seed/pinkavatar/300/300" alt="头像" />
+    </div> -->
+
+    <p class="tag mb-4">✨ Welcome to my world</p>
+    <h1 class="neon-title text-5xl md:text-7xl font-black mb-4">
+      Hi, I'm Ye ilrns
+    </h1>
+    <p class="text-lg md:text-xl text-pink-100/80 max-w-2xl mb-8">
+      这里是我的主页，也是我发光的小角落。
+    </p>
+
+    <div class="flex flex-wrap gap-4 justify-center">
+      <a href="https://github.com/ilrns" class="neon-btn">
+        <span><i class="fa-solid fa-heart"></i> 关于我</span>   
+      </a>
+      <!-- <a href="#contact" class="neon-btn">
+        <span><i class="fa-solid fa-paper-plane"></i> 联系我</span>
+      </a> -->
+    </div>
+  </header>
+
+  <!-- 关于我 -->
+  <section id="about" class="glass rounded-3xl p-8 md:p-10 mt-16 fade-in">
+    <h2 class="text-3xl font-bold mb-6 neon-title">关于我</h2>
+    <p class="text-pink-50/90 leading-relaxed mb-4">
+      我喜欢把枯燥的代码写成有温度的界面，也喜欢做一些小小的视觉实验。
+      这个主页会持续变化，就像我一直在学习和更新自己一样。
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-4 mt-8">
+      <div class="glass rounded-2xl p-5">
+        <i class="fa-solid fa-code text-2xl text-pink-300 mb-3"></i>
+        <h3 class="font-bold mb-2">Coding</h3>
+        <p class="text-sm text-pink-100/70">......</p>
+      </div>
+      <div class="glass rounded-2xl p-5">
+        <i class="fa-solid fa-palette text-2xl text-pink-300 mb-3"></i>
+        <h3 class="font-bold mb-2">Game</h3>
+        <p class="text-sm text-pink-100/70">......</p>
+      </div>
+      <div class="glass rounded-2xl p-5">
+        <i class="fa-solid fa-rocket text-2xl text-pink-300 mb-3"></i>
+        <h3 class="font-bold mb-2">Learn</h3>
+        <p class="text-sm text-pink-100/70">......</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="text-center text-pink-100/60 mt-16 fade-in">
+    <p>Made with <span class="text-pink-300">♥</span> Ye ilrns</p>
+  </footer>
+</div>
+
+<script>
+  // 粉色粒子背景
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  function createParticles() {
+    particles = [];
+    const count = Math.min(120, Math.floor(window.innerWidth / 12));
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.5,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        color: `rgba(255, ${140 + Math.random() * 80}, ${190 + Math.random() * 40}, ${0.4 + Math.random() * 0.4})`
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = p.color;
+      ctx.fill();
+    });
+
+    // 连线
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(255, 150, 210, ${0.18 * (1 - dist / 120)})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', () => {
+    resize();
+    createParticles();
+  });
+
+  resize();
+  createParticles();
+  draw();
+</script>
+
+</body>
+</html>
