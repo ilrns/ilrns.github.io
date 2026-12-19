@@ -1,335 +1,72 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ye ilrns</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-<style>
-  * { box-sizing: border-box; }
-
-  body {
-    margin: 0;
-    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    background:
-      radial-gradient(circle at 20% 20%, rgba(255, 182, 193, 0.45), transparent 25%),
-      radial-gradient(circle at 80% 10%, rgba(255, 105, 180, 0.35), transparent 28%),
-      radial-gradient(circle at 50% 80%, rgba(255, 20, 147, 0.35), transparent 30%),
-      linear-gradient(135deg, #121212 0%, #1a0011 40%, #2d001f 100%);
-    color: #fff;
-    min-height: 100vh;
-    overflow-x: hidden;
-    position: relative;
-  }
-
-  /* 动态粒子背景 */
-  #particles {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  /* 霓虹文字 */
-  .neon-title {
-    background: linear-gradient(90deg, #ff9ec7, #ff2d95, #ff7ac6, #ff9ec7);
-    background-size: 300% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: shine 6s linear infinite;
-    text-shadow: 0 0 30px rgba(255, 45, 149, 0.35);
-  }
-
-  @keyframes shine {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 300% 50%; }
-  }
-
-  /* 玻璃卡片 */
-  .glass {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 192, 220, 0.05));
-    border: 1px solid rgba(255, 105, 180, 0.25);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    box-shadow:
-      0 8px 32px rgba(255, 20, 147, 0.18),
-      0 0 0 1px rgba(255, 255, 255, 0.05) inset;
-  }
-
-  /* 霓虹按钮 */
-  .neon-btn {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 22px;
-    border-radius: 999px;
-    color: #fff;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-decoration: none;
-    background: linear-gradient(135deg, #ff4fa3, #ff1493);
-    box-shadow:
-      0 0 18px rgba(255, 20, 147, 0.55),
-      0 0 40px rgba(255, 105, 180, 0.35);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-    overflow: hidden;
-  }
-
-  .neon-btn::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, #ff7ac6, #ff4fa3, #ff1493);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  .neon-btn > * { position: relative; z-index: 1; }
-
-  .neon-btn:hover {
-    transform: translateY(-3px) scale(1.03);
-    box-shadow:
-      0 0 28px rgba(255, 105, 180, 0.85),
-      0 0 60px rgba(255, 20, 147, 0.55);
-  }
-
-  .neon-btn:hover::before { opacity: 1; }
-
-  /* 头像发光 */
-  .avatar-ring {
-    position: relative;
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: conic-gradient(from 0deg, #ff2d95, #ff9ec7, #ff1493, #ff2d95);
-    animation: spin 6s linear infinite;
-    box-shadow: 0 0 35px rgba(255, 45, 149, 0.55);
-  }
-
-  .avatar-ring::before {
-    content: "";
-    position: absolute;
-    inset: 6px;
-    border-radius: 50%;
-    background: #1a0011;
-  }
-
-  .avatar-ring img {
-    position: relative;
-    width: 130px;
-    height: 130px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid rgba(255, 182, 193, 0.45);
-  }
-
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
-
-  /* 标签 */
-  .tag {
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 13px;
-    background: rgba(255, 105, 180, 0.12);
-    border: 1px solid rgba(255, 105, 180, 0.35);
-    color: #ffc1df;
-  }
-
-  /* 进度条 */
-  .skill-bar {
-    height: 8px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-
-  .skill-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #ff4fa3, #ff9ec7);
-    border-radius: 999px;
-    box-shadow: 0 0 12px rgba(255, 105, 180, 0.55);
-    animation: fillBar 1.6s ease both;
-  }
-
-  @keyframes fillBar {
-    from { width: 0; }
-  }
-
-  /* 图标卡片悬停 */
-  .social-card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .social-card:hover {
-    transform: translateY(-6px);
-    box-shadow:
-      0 12px 30px rgba(255, 20, 147, 0.35),
-      0 0 0 1px rgba(255, 182, 193, 0.45);
-  }
-
-  /* 滚动淡入 */
-  .fade-in {
-    opacity: 0;
-    transform: translateY(24px);
-    animation: fadeInUp 1s ease forwards;
-  }
-
-  .fade-in:nth-child(2) { animation-delay: 0.15s; }
-  .fade-in:nth-child(3) { animation-delay: 0.3s; }
-
-  @keyframes fadeInUp {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ilrns'Page</title>
+<meta name="description" content="ilrns'Page — a soft and springy little corner of ilrns.">
+<meta name="theme-color" content="#fff7fb">
+<link rel="icon" href="assets/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<canvas id="particles"></canvas>
-
-<div class="relative z-10 max-w-5xl mx-auto px-6 py-16">
-
-  <!-- 头部 -->
-  <header class="flex flex-col items-center text-center fade-in">
-    <!-- <div class="avatar-ring mb-6">
-      <img src="https://picsum.photos/seed/pinkavatar/300/300" alt="头像" />
-    </div> -->
-
-    <p class="tag mb-4">✨ Welcome to my world</p>
-    <h1 class="neon-title text-5xl md:text-7xl font-black mb-4">
-      Hi, I'm Ye ilrns
-    </h1>
-    <p class="text-lg md:text-xl text-pink-100/80 max-w-2xl mb-8">
-      这里是我的主页，也是我发光的小角落。
-    </p>
-
-    <div class="flex flex-wrap gap-4 justify-center">
-      <a href="https://github.com/ilrns" class="neon-btn">
-        <span><i class="fa-solid fa-heart"></i> 关于我</span>   
-      </a>
-      <!-- <a href="#contact" class="neon-btn">
-        <span><i class="fa-solid fa-paper-plane"></i> 联系我</span>
-      </a> -->
-    </div>
-  </header>
-
-  <!-- 关于我 -->
-  <section id="about" class="glass rounded-3xl p-8 md:p-10 mt-16 fade-in">
-    <h2 class="text-3xl font-bold mb-6 neon-title">关于我</h2>
-    <p class="text-pink-50/90 leading-relaxed mb-4">
-      我喜欢把枯燥的代码写成有温度的界面，也喜欢做一些小小的视觉实验。
-      这个主页会持续变化，就像我一直在学习和更新自己一样。
-    </p>
-
-    <div class="grid md:grid-cols-3 gap-4 mt-8">
-      <div class="glass rounded-2xl p-5">
-        <i class="fa-solid fa-code text-2xl text-pink-300 mb-3"></i>
-        <h3 class="font-bold mb-2">Coding</h3>
-        <p class="text-sm text-pink-100/70">......</p>
-      </div>
-      <div class="glass rounded-2xl p-5">
-        <i class="fa-solid fa-palette text-2xl text-pink-300 mb-3"></i>
-        <h3 class="font-bold mb-2">Game</h3>
-        <p class="text-sm text-pink-100/70">......</p>
-      </div>
-      <div class="glass rounded-2xl p-5">
-        <i class="fa-solid fa-rocket text-2xl text-pink-300 mb-3"></i>
-        <h3 class="font-bold mb-2">Learn</h3>
-        <p class="text-sm text-pink-100/70">......</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 页脚 -->
-  <footer class="text-center text-pink-100/60 mt-16 fade-in">
-    <p>Made with <span class="text-pink-300">♥</span> Ye ilrns</p>
-  </footer>
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
 </div>
 
-<script>
-  // 粉色粒子背景
-  const canvas = document.getElementById('particles');
-  const ctx = canvas.getContext('2d');
-  let particles = [];
+<div class="bg" aria-hidden="true">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
 
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
+<canvas id="fx" aria-hidden="true"></canvas>
 
-  function createParticles() {
-    particles = [];
-    const count = Math.min(120, Math.floor(window.innerWidth / 12));
-    for (let i = 0; i < count; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 2 + 0.5,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        color: `rgba(255, ${140 + Math.random() * 80}, ${190 + Math.random() * 40}, ${0.4 + Math.random() * 0.4})`
-      });
-    }
-  }
+<main class="stage">
+  <section class="hero">
 
-  function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    <div class="avatar-wrap" id="avatarWrap">
+      <span class="ring ring-a" aria-hidden="true"></span>
+      <span class="ring ring-b" aria-hidden="true"></span>
+      <span class="orbit orbit-a" aria-hidden="true"></span>
+      <span class="orbit orbit-b" aria-hidden="true"></span>
 
-    particles.forEach(p => {
-      p.x += p.vx;
-      p.y += p.vy;
+      <svg class="deco d1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <svg class="deco d2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>
+      <svg class="deco d3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <svg class="deco d4" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>
+      <svg class="deco d5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
 
-      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+      <div class="avatar-float">
+        <img class="avatar" src="assets/avatar.jpg" alt="ilrns 的头像" draggable="false">
+      </div>
+    </div>
 
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.color;
-      ctx.shadowBlur = 12;
-      ctx.shadowColor = p.color;
-      ctx.fill();
-    });
+    <h1 class="title" id="title">ilrns’Page</h1>
+    <p class="tagline"><span class="tag-spark">✦</span> 欢迎来到 ilrns 的小角落 <span class="tag-spark">✦</span></p>
 
-    // 连线
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const dist = Math.hypot(dx, dy);
+    <nav class="links">
+      <a class="btn btn-mail" href="mailto:ilrns@ilrns.xyz" data-email="ilrns@ilrns.xyz">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4.5"/><path d="M3.5 8.6 12 14.1l8.5-5.5"/></svg>
+        <span>ilrns@ilrns.xyz</span>
+      </a>
+      <a class="btn btn-github" href="https://github.com/ilrns" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>github / ilrns</span>
+      </a>
+    </nav>
 
-        if (dist < 120) {
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(255, 150, 210, ${0.18 * (1 - dist / 120)})`;
-          ctx.lineWidth = 0.8;
-          ctx.stroke();
-        }
-      }
-    }
+  </section>
+</main>
 
-    requestAnimationFrame(draw);
-  }
+<p class="foot">© 2026 ilrns · 保留所有权利 · All Rights Reserved</p>
 
-  window.addEventListener('resize', () => {
-    resize();
-    createParticles();
-  });
+<div class="toast" id="toast" role="status" aria-live="polite">邮箱已复制 ♡</div>
 
-  resize();
-  createParticles();
-  draw();
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>
